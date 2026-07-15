@@ -12,15 +12,15 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
   return {
     ...components,
     Image,
-    a({ href, ...props }) {
+    a({ children, href, ...props }) {
       if (href === undefined) {
         return null
       }
 
       if (href.startsWith("/"))
-        return <Link {...props} href={href} ref={undefined} />
+        return <Link {...props} href={href} ref={undefined}>{children}</Link>
 
-      return <a {...props} href={href} />
+      return <a {...props} href={href}>{children}</a>
     },
     Link,
   }

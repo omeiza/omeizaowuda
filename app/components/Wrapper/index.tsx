@@ -9,9 +9,9 @@ interface WrapperProps {
 export default function Wrapper({ id = "content", children }: WrapperProps) {
   return (
     <>
-      <div className={styles.wrapper} id={id} role="region" tabIndex={-1}>
+      <section className={styles.wrapper} id={id} tabIndex={-1}>
         <main>{children}</main>
-      </div>
+      </section>
     </>
   )
 }

@@ -1,4 +1,5 @@
 import nextMdx from "@next/mdx"
+import path from "node:path"
 import { rehypePlugins, remarkPlugins } from "./app/utils/mdxPlugins.mjs"
 
 const withMDX = nextMdx({
@@ -11,6 +12,11 @@ const withMDX = nextMdx({
 /** @type {import('next').NextConfig} */
 const config = {
   pageExtensions: ["ts", "tsx", "js", "jsx", "md", "mdx"],
+
+  webpack(config) {
+    config.resolve.alias["@"] = path.resolve(".")
+    return config
+  },
 
   redirects() {
     return [

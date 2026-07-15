@@ -32,6 +32,7 @@ export default function MuxVideo({
       : `https://image.mux.com/${id}/thumbnail.webp?time=${poster}`
   return (
     <figure>
+      {/* oxlint-disable-next-line jsx-a11y/media-has-caption */}
       <video
         autoPlay={autoPlay}
         controls={controls}
